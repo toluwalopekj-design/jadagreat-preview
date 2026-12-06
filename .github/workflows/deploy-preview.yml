@@ -22,8 +22,8 @@ jobs:
       - name: Check out approved website feature branch
         uses: actions/checkout@v4
         with:
-          repository: toluwalopekj-design/jadagreat
-          ref: feature/thoughtform-case-study
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
           path: source
           persist-credentials: false
 
