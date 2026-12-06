@@ -1,0 +1,56 @@
+name: Publish JADA GREAT preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jada-great-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out approved website feature branch
+        uses: actions/checkout@v4
+        with:
+          repository: toluwalopekj-design/jadagreat
+          ref: feature/thoughtform-case-study
+          path: source
+          persist-credentials: false
+
+      - name: Prepare preview site
+        run: |
+          mkdir site
+          cp -a source/. site/
+          rm -rf site/.git
+          rm -f site/CNAME
+          test -f site/index.html
+          test -f site/thoughtform-case-study.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload preview site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
