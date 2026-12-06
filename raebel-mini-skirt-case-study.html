@@ -458,8 +458,14 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-meta { flex-direction: column; gap: 1rem; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study-system.css">
+
 </head>
 <body>
+<div class="jg-studio-bar"><a class="jg-studio-mark" href="index.html">JADA GREAT</a><nav class="jg-studio-links"><a href="index.html#work">WORK</a><a href="#project">PROJECT</a><a href="#credits">CREDITS</a></nav></div>
+
 
 <div class="nav-dots">
   <div class="nav-dot active" data-slide="0"></div>
@@ -489,7 +495,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 <!-- SECTION 0: HERO -->
 <section class="hero bg-wine-darker" id="slide-0">
-  <div class="hero-label">Waves Music Business Management — Internship Presentation</div>
+  <div class="hero-label" id="project">Waves Music Business Management — Internship Presentation</div>
   <div class="script script-title">RAEBEL</div>
   <div class="serif">Mini Skirt Campaign — A Movement Wrapped in Strategy</div>
   <div class="hero-meta">
@@ -932,5 +938,7 @@ dots.forEach((dot, index) => {
 });
 </script>
 
+<footer id="credits" style="padding:36px 5vw;background:#060608;color:#f1eee7;border-top:1px solid rgba(29,184,204,.22);text-align:left"><div style="font:10px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase">Creative studio <strong>JADA GREAT</strong> · Campaign strategy and creative direction</div></footer>
+<nav class="jg-project-pager" aria-label="Project navigation"><a href="thoughtform-case-study.html">← THOUGHTFORM</a><a class="jg-next" href="novo-amor-case-study.html">NOVO AMOR →</a></nav>
 </body>
 </html>
